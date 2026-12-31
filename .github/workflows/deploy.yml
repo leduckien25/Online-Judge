@@ -29,7 +29,7 @@ jobs:
   # Step 2: YOUR VM executes this job locally!
   deploy:
     needs: build-and-push
-    runs-on: AWS
+    runs-on: Instabox
     steps:
       - name: Checkout ONLY docker-compose.yml
         uses: actions/checkout@v7.0.1
