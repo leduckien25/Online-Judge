@@ -13,9 +13,16 @@ namespace OnlineJudge.Sandbox.Services
 
         public async Task<(double Time, string Output, string? Error)> RunPythonCodeAsync(string sourceCode, string inputData)
         {
-            string localContainerDir = Path.Combine(AppContext.BaseDirectory, "sandbox");
+            string localContainerDir = Path.Combine(AppContext.BaseDirectory, "Sandbox");
+
+            Directory.CreateDirectory(localContainerDir);
 
             string filePath = Path.Combine(localContainerDir, "solution.py");
+
+            if(!File.Exists(filePath))
+            {
+                await File.Create(filePath).DisposeAsync();
+            }
 
             await File.WriteAllTextAsync(filePath, sourceCode);
 
